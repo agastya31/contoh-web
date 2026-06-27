@@ -1,0 +1,1470 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Noble Vault — Distributor Logam Mulia Terpercaya</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ── RESET & TOKENS ─────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --cream:    #FAF7F2;
+  --cream-2:  #F2EDE4;
+  --gold:     #C9A227;
+  --gold-dk:  #9E7D18;
+  --gold-lt:  #E8D08A;
+  --gold-bg:  #FBF5E6;
+  --charcoal: #1C1C1C;
+  --ink:      #2E2E2E;
+  --muted:    #6B6560;
+  --border:   #DDD5C4;
+  --white:    #FFFFFF;
+
+  --ff-display: 'Cormorant Garamond', Georgia, serif;
+  --ff-body:    'Inter', system-ui, sans-serif;
+
+  --nav-h: 68px;
+  --radius: 4px;
+  --shadow: 0 2px 16px rgba(28,28,28,.07);
+  --shadow-md: 0 8px 32px rgba(28,28,28,.11);
+}
+
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--ff-body);
+  background: var(--cream);
+  color: var(--ink);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ── PAGES ──────────────────────────────────────────────────── */
+.page { display: none; min-height: 100vh; flex-direction: column; }
+.page.active { display: flex; }
+
+/* ── NAVBAR ─────────────────────────────────────────────────── */
+nav {
+  position: sticky; top: 0; z-index: 100;
+  height: var(--nav-h);
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center;
+  padding: 0 5%;
+  gap: 2rem;
+  box-shadow: 0 1px 8px rgba(28,28,28,.06);
+}
+.nav-logo {
+  display: flex; align-items: center; gap: .6rem;
+  font-family: var(--ff-display);
+  font-size: 1.45rem; font-weight: 700;
+  color: var(--charcoal); letter-spacing: .02em;
+  cursor: pointer; white-space: nowrap;
+}
+.nav-logo .logo-icon {
+  width: 36px; height: 36px;
+  background: var(--gold);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: .8rem; font-weight: 700; color: var(--white);
+  letter-spacing: 0;
+}
+.nav-links {
+  display: flex; align-items: center; gap: .25rem;
+  margin-left: auto;
+}
+.nav-links a {
+  font-size: .88rem; font-weight: 500; color: var(--muted);
+  text-decoration: none; padding: .45rem .8rem;
+  border-radius: var(--radius);
+  transition: color .2s, background .2s;
+  cursor: pointer;
+}
+.nav-links a:hover, .nav-links a.active-link {
+  color: var(--gold-dk); background: var(--gold-bg);
+}
+.btn-nav {
+  margin-left: .5rem;
+  padding: .5rem 1.2rem;
+  border: 1.5px solid var(--gold);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--gold-dk);
+  font-family: var(--ff-body);
+  font-size: .88rem; font-weight: 600;
+  cursor: pointer;
+  transition: background .2s, color .2s;
+}
+.btn-nav:hover { background: var(--gold); color: var(--white); }
+
+/* ── FOOTER ─────────────────────────────────────────────────── */
+footer {
+  background: var(--charcoal);
+  color: rgba(255,255,255,.55);
+  padding: 3rem 5% 2rem;
+  margin-top: auto;
+}
+.footer-inner {
+  display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr;
+  gap: 2.5rem; padding-bottom: 2.5rem;
+  border-bottom: 1px solid rgba(255,255,255,.1);
+}
+.footer-brand .logo-text {
+  font-family: var(--ff-display); font-size: 1.35rem;
+  color: var(--white); font-weight: 700; margin-bottom: .75rem;
+  display: flex; align-items: center; gap: .5rem;
+}
+.footer-brand .logo-text span {
+  width: 28px; height: 28px; background: var(--gold);
+  border-radius: 50%; display: inline-flex; align-items: center;
+  justify-content: center; font-size: .65rem; color: var(--white); font-weight: 700;
+}
+.footer-brand p { font-size: .84rem; line-height: 1.7; max-width: 220px; }
+.footer-col h4 {
+  color: var(--white); font-size: .82rem; font-weight: 600;
+  letter-spacing: .08em; text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+.footer-col a {
+  display: block; color: rgba(255,255,255,.5);
+  font-size: .84rem; text-decoration: none;
+  margin-bottom: .5rem; transition: color .2s; cursor: pointer;
+}
+.footer-col a:hover { color: var(--gold-lt); }
+.footer-bottom {
+  padding-top: 1.5rem;
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: .78rem;
+}
+.gold-stripe {
+  height: 3px;
+  background: linear-gradient(90deg, var(--gold-dk), var(--gold), var(--gold-lt), var(--gold));
+  width: 100%;
+}
+
+/* ── BUTTONS ────────────────────────────────────────────────── */
+.btn-primary {
+  display: inline-flex; align-items: center; gap: .5rem;
+  padding: .8rem 2rem;
+  background: var(--gold);
+  color: var(--white);
+  font-family: var(--ff-body); font-size: .9rem; font-weight: 600;
+  border: none; border-radius: var(--radius);
+  cursor: pointer; text-decoration: none;
+  transition: background .2s, transform .15s, box-shadow .2s;
+  letter-spacing: .02em;
+}
+.btn-primary:hover {
+  background: var(--gold-dk);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(201,162,39,.35);
+}
+.btn-outline {
+  display: inline-flex; align-items: center; gap: .5rem;
+  padding: .78rem 1.8rem;
+  background: transparent;
+  color: var(--gold-dk);
+  font-family: var(--ff-body); font-size: .9rem; font-weight: 600;
+  border: 1.5px solid var(--gold);
+  border-radius: var(--radius);
+  cursor: pointer; text-decoration: none;
+  transition: background .2s, color .2s, transform .15s;
+}
+.btn-outline:hover {
+  background: var(--gold-bg); transform: translateY(-1px);
+}
+
+/* ── DIVIDER ORNAMENTAL ─────────────────────────────────────── */
+.ornament {
+  display: flex; align-items: center; gap: 1rem;
+  color: var(--gold); margin: 2.5rem 0 2rem;
+}
+.ornament::before, .ornament::after {
+  content: ''; flex: 1; height: 1px; background: var(--border);
+}
+.ornament-inner {
+  display: flex; align-items: center; gap: .4rem;
+  font-size: .7rem; letter-spacing: .15em; text-transform: uppercase;
+  color: var(--gold); font-weight: 600;
+}
+
+/* ── PLACEHOLDER IMAGE ──────────────────────────────────────── */
+.ph {
+  background: var(--cream-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: .5rem; color: var(--muted);
+  font-size: .8rem; font-weight: 500;
+}
+.ph .ph-icon {
+  font-size: 2rem; opacity: .4;
+}
+.ph.ph-gold { background: linear-gradient(135deg, #FBF5E6, #F3E8C0); border-color: var(--gold-lt); }
+.ph.ph-company {
+  background: linear-gradient(135deg, #EEE9E0, #DDD5C4);
+  font-size: 1rem;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   PAGE 1 — LANDING
+══════════════════════════════════════════════════════════════ */
+/* Metal Tab Bar */
+.metal-tabs {
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center;
+  padding: 0 5%;
+  gap: 0;
+}
+.metal-tab {
+  padding: 1rem 1.8rem;
+  font-size: .87rem; font-weight: 600;
+  color: var(--muted); cursor: pointer;
+  border-bottom: 3px solid transparent;
+  transition: color .2s, border-color .2s;
+  letter-spacing: .04em; text-transform: uppercase;
+  white-space: nowrap;
+}
+.metal-tab:hover { color: var(--gold-dk); }
+.metal-tab.active {
+  color: var(--gold-dk);
+  border-bottom-color: var(--gold);
+}
+
+/* Hero */
+.hero {
+  padding: 5rem 5% 4rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem; align-items: center;
+  max-width: 1280px; margin: 0 auto; width: 100%;
+}
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: .5rem;
+  font-size: .75rem; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--gold-dk); font-weight: 600;
+  margin-bottom: 1.25rem;
+}
+.hero-eyebrow::before {
+  content: ''; width: 28px; height: 1.5px; background: var(--gold);
+}
+.hero h1 {
+  font-family: var(--ff-display);
+  font-size: clamp(2.4rem, 4vw, 3.6rem);
+  font-weight: 600; line-height: 1.15;
+  color: var(--charcoal); margin-bottom: 1.25rem;
+  letter-spacing: -.01em;
+}
+.hero h1 em {
+  font-style: italic; color: var(--gold-dk);
+}
+.hero-sub {
+  font-size: 1rem; color: var(--muted);
+  max-width: 420px; line-height: 1.75;
+  margin-bottom: 2.5rem;
+}
+.hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+/* Ticker */
+.price-ticker {
+  display: flex; gap: 1.5rem;
+  margin-bottom: 2.5rem; flex-wrap: wrap;
+}
+.ticker-item {
+  display: flex; flex-direction: column;
+  padding: .75rem 1.2rem;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  min-width: 110px;
+  box-shadow: var(--shadow);
+}
+.ticker-item .t-label {
+  font-size: .7rem; font-weight: 600;
+  text-transform: uppercase; letter-spacing: .1em;
+  color: var(--muted); margin-bottom: .2rem;
+}
+.ticker-item .t-price {
+  font-family: var(--ff-display);
+  font-size: 1.1rem; font-weight: 600; color: var(--charcoal);
+}
+.ticker-item .t-change {
+  font-size: .72rem; font-weight: 600; color: #2E7D32; margin-top: .15rem;
+}
+.ticker-item .t-change.down { color: #C62828; }
+
+/* Hero image grid */
+.hero-visual {
+  display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto auto;
+  gap: 1rem; position: relative;
+}
+.hero-visual .ph { min-height: 180px; }
+.hero-visual .ph:first-child {
+  grid-column: 1 / -1; min-height: 220px;
+  font-size: .95rem;
+}
+.hero-badge {
+  position: absolute; bottom: -1rem; left: 50%; transform: translateX(-50%);
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: 50px; padding: .45rem 1.2rem;
+  font-size: .75rem; font-weight: 600; color: var(--gold-dk);
+  white-space: nowrap; box-shadow: var(--shadow);
+  display: flex; align-items: center; gap: .4rem;
+}
+
+/* Product grid section */
+.section-products {
+  padding: 5rem 5%;
+  background: var(--white);
+}
+.section-header {
+  max-width: 1280px; margin: 0 auto;
+  display: flex; justify-content: space-between; align-items: flex-end;
+  margin-bottom: 2.5rem;
+}
+.section-title {
+  font-family: var(--ff-display);
+  font-size: clamp(1.8rem, 2.5vw, 2.4rem);
+  font-weight: 600; color: var(--charcoal);
+  line-height: 1.2;
+}
+.section-title span { color: var(--gold-dk); font-style: italic; }
+.see-all {
+  font-size: .85rem; font-weight: 600; color: var(--gold-dk);
+  text-decoration: none; cursor: pointer;
+  display: flex; align-items: center; gap: .3rem;
+  padding: .45rem 1rem; border: 1px solid var(--border);
+  border-radius: var(--radius); background: var(--cream);
+  transition: background .2s, border-color .2s;
+}
+.see-all:hover { background: var(--gold-bg); border-color: var(--gold-lt); }
+
+.product-grid {
+  max-width: 1280px; margin: 0 auto;
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;
+}
+.product-card {
+  background: var(--cream);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: box-shadow .2s, transform .2s;
+  cursor: pointer;
+}
+.product-card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-3px);
+}
+.product-card .card-img { min-height: 200px; border-radius: 0; }
+.card-body { padding: 1.25rem; }
+.card-label {
+  font-size: .7rem; font-weight: 600; letter-spacing: .1em;
+  text-transform: uppercase; color: var(--gold-dk);
+  margin-bottom: .4rem;
+}
+.card-name {
+  font-family: var(--ff-display);
+  font-size: 1.2rem; font-weight: 600; color: var(--charcoal);
+  margin-bottom: .35rem;
+}
+.card-desc { font-size: .83rem; color: var(--muted); line-height: 1.6; margin-bottom: 1rem; }
+.card-price {
+  display: flex; justify-content: space-between; align-items: center;
+}
+.price-tag {
+  font-size: .78rem; color: var(--muted);
+}
+.price-val {
+  font-family: var(--ff-display); font-size: 1.1rem;
+  font-weight: 700; color: var(--gold-dk);
+}
+.card-btn {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: var(--gold); border: none;
+  color: var(--white); font-size: 1.2rem;
+  cursor: pointer; display: flex; align-items: center;
+  justify-content: center;
+  transition: background .2s, transform .15s;
+}
+.card-btn:hover { background: var(--gold-dk); transform: scale(1.08); }
+
+/* Why section */
+.section-why {
+  padding: 5rem 5%;
+  max-width: 1280px; margin: 0 auto;
+}
+.why-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem;
+  margin-top: 2.5rem;
+}
+.why-card {
+  padding: 2rem 1.5rem;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  text-align: center;
+}
+.why-icon {
+  font-size: 1.8rem; margin-bottom: 1rem;
+  width: 56px; height: 56px;
+  background: var(--gold-bg); border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 1rem;
+}
+.why-card h3 {
+  font-family: var(--ff-display); font-size: 1.1rem; font-weight: 600;
+  color: var(--charcoal); margin-bottom: .5rem;
+}
+.why-card p { font-size: .83rem; color: var(--muted); line-height: 1.65; }
+
+/* ══════════════════════════════════════════════════════════════
+   PAGE 2 — PRODUK
+══════════════════════════════════════════════════════════════ */
+.produk-layout {
+  display: flex; flex: 1;
+  max-width: 100%;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 240px; flex-shrink: 0;
+  background: var(--white);
+  border-right: 1px solid var(--border);
+  padding: 2rem 0;
+  position: sticky; top: var(--nav-h);
+  height: calc(100vh - var(--nav-h));
+  overflow-y: auto;
+}
+.sidebar-section { margin-bottom: 2rem; }
+.sidebar-title {
+  font-size: .7rem; font-weight: 700; letter-spacing: .14em;
+  text-transform: uppercase; color: var(--muted);
+  padding: 0 1.5rem; margin-bottom: .75rem;
+}
+.sidebar-item {
+  display: flex; align-items: center; gap: .75rem;
+  padding: .65rem 1.5rem; cursor: pointer;
+  font-size: .88rem; font-weight: 500; color: var(--ink);
+  transition: background .15s, color .15s;
+  border-left: 3px solid transparent;
+}
+.sidebar-item:hover { background: var(--cream); color: var(--gold-dk); }
+.sidebar-item.active {
+  background: var(--gold-bg);
+  color: var(--gold-dk);
+  border-left-color: var(--gold);
+  font-weight: 600;
+}
+.sidebar-dot {
+  width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0;
+}
+.dot-gold { background: var(--gold); }
+.dot-silver { background: #A8A9AD; }
+.dot-platinum { background: #8FA3B1; }
+.sidebar-divider { height: 1px; background: var(--border); margin: 1rem 1.5rem; }
+
+/* Kategori pill inside sidebar */
+.sidebar-cat {
+  display: block; padding: .5rem 1.5rem .5rem 2.75rem;
+  font-size: .82rem; color: var(--muted); cursor: pointer;
+  transition: color .15s; text-decoration: none;
+}
+.sidebar-cat:hover { color: var(--gold-dk); }
+.sidebar-cat.active { color: var(--gold-dk); font-weight: 600; }
+
+/* Product content area */
+.produk-content {
+  flex: 1; padding: 2.5rem 4%;
+  min-width: 0;
+}
+.produk-header {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: .5rem;
+}
+.produk-meta {
+  display: flex; align-items: center; gap: .75rem; margin-bottom: 2rem;
+}
+.metal-badge {
+  display: inline-flex; align-items: center; gap: .4rem;
+  padding: .3rem .9rem;
+  border-radius: 50px; font-size: .75rem; font-weight: 600;
+}
+.badge-gold { background: #FBF5E6; color: var(--gold-dk); border: 1px solid var(--gold-lt); }
+.badge-silver { background: #F5F5F6; color: #5C5D62; border: 1px solid #C8C9CD; }
+.badge-platinum { background: #EEF3F7; color: #3F5B6C; border: 1px solid #B0C4CF; }
+
+.price-info-strip {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem 1.5rem;
+  display: flex; gap: 2.5rem; align-items: center;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+}
+.price-info-item { display: flex; flex-direction: column; }
+.pii-label { font-size: .68rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-bottom: .2rem; }
+.pii-val { font-family: var(--ff-display); font-size: 1.05rem; font-weight: 600; color: var(--charcoal); }
+.pii-val.gold { color: var(--gold-dk); }
+.price-divider { width: 1px; height: 36px; background: var(--border); }
+
+/* Product grid (3 col) */
+.produk-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+}
+
+/* Product detail panel */
+.produk-detail-row {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;
+  margin-top: 2rem;
+}
+.detail-cat-block {
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: var(--radius); overflow: hidden;
+}
+.detail-cat-head {
+  padding: 1rem 1.25rem;
+  background: var(--cream-2);
+  border-bottom: 1px solid var(--border);
+  font-family: var(--ff-display); font-size: 1.05rem; font-weight: 600;
+  color: var(--charcoal);
+  display: flex; align-items: center; gap: .6rem;
+}
+.detail-cat-head .cat-ico { font-size: 1rem; }
+.detail-cat-body { padding: 1.25rem; }
+.detail-cat-img { min-height: 140px; margin-bottom: 1rem; }
+.detail-cat-desc { font-size: .83rem; color: var(--muted); line-height: 1.7; }
+
+/* ══════════════════════════════════════════════════════════════
+   PAGE 3 — TENTANG
+══════════════════════════════════════════════════════════════ */
+.about-hero {
+  padding: 5rem 5% 4rem;
+  max-width: 1280px; margin: 0 auto;
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 5rem; align-items: center;
+}
+.about-hero .ah-eyebrow {
+  font-size: .72rem; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--gold-dk); font-weight: 600; margin-bottom: 1rem;
+  display: flex; align-items: center; gap: .5rem;
+}
+.about-hero .ah-eyebrow::before {
+  content: ''; width: 24px; height: 1.5px; background: var(--gold);
+}
+.about-hero h1 {
+  font-family: var(--ff-display);
+  font-size: clamp(2rem, 3.5vw, 3rem);
+  font-weight: 600; color: var(--charcoal); line-height: 1.2;
+  margin-bottom: 1.25rem;
+}
+.about-hero h1 em { color: var(--gold-dk); font-style: italic; }
+.about-hero p {
+  font-size: .95rem; color: var(--muted);
+  line-height: 1.8; margin-bottom: 1.5rem;
+}
+.about-stats {
+  display: flex; gap: 2.5rem; margin-top: 2rem; flex-wrap: wrap;
+}
+.stat-item { display: flex; flex-direction: column; }
+.stat-val {
+  font-family: var(--ff-display); font-size: 2rem; font-weight: 700;
+  color: var(--gold-dk); line-height: 1;
+}
+.stat-label { font-size: .78rem; color: var(--muted); margin-top: .25rem; }
+.about-img { min-height: 400px; }
+
+/* Metal catalog section */
+.about-catalog {
+  background: var(--white);
+  padding: 5rem 5%;
+}
+.about-catalog-inner { max-width: 1280px; margin: 0 auto; }
+.metal-showcase {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 2rem; margin-top: 3rem;
+}
+.metal-panel {
+  border: 1px solid var(--border); border-radius: var(--radius);
+  overflow: hidden; transition: box-shadow .2s;
+}
+.metal-panel:hover { box-shadow: var(--shadow-md); }
+.metal-panel-head {
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid var(--border);
+}
+.metal-panel-head h3 {
+  font-family: var(--ff-display); font-size: 1.4rem; font-weight: 600;
+  margin-bottom: .2rem;
+}
+.metal-panel-head .symbol {
+  font-size: .75rem; color: var(--muted); font-weight: 600;
+  letter-spacing: .1em;
+}
+.mp-gold { background: linear-gradient(135deg, #FBF5E6, #F3E8C0); }
+.mp-silver { background: linear-gradient(135deg, #F5F6F7, #E2E4E7); }
+.mp-platinum { background: linear-gradient(135deg, #EEF3F7, #D9E5EC); }
+.metal-panel-cats {
+  padding: 1.25rem 1.5rem;
+  display: flex; flex-direction: column; gap: .75rem;
+}
+.cat-row {
+  display: flex; align-items: center; gap: 1rem;
+}
+.cat-row-img { width: 64px; height: 52px; flex-shrink: 0; font-size: .65rem; }
+.cat-row-text { flex: 1; }
+.cat-row-name {
+  font-size: .85rem; font-weight: 600; color: var(--charcoal); margin-bottom: .15rem;
+}
+.cat-row-desc { font-size: .75rem; color: var(--muted); line-height: 1.5; }
+
+/* CTA Banner */
+.cta-banner {
+  padding: 5rem 5%;
+  background: var(--charcoal);
+  text-align: center;
+}
+.cta-banner-inner { max-width: 640px; margin: 0 auto; }
+.cta-banner h2 {
+  font-family: var(--ff-display);
+  font-size: clamp(1.8rem, 3vw, 2.8rem);
+  font-weight: 600; color: var(--white); line-height: 1.25;
+  margin-bottom: 1rem;
+}
+.cta-banner h2 em { color: var(--gold-lt); font-style: italic; }
+.cta-banner p { color: rgba(255,255,255,.6); font-size: .95rem; margin-bottom: 2.5rem; line-height: 1.7; }
+.cta-banner .btn-primary {
+  font-size: 1rem; padding: .9rem 2.5rem;
+  box-shadow: 0 8px 24px rgba(201,162,39,.4);
+}
+
+/* ── MODAL LOGIN / DAFTAR ───────────────────────────────────── */
+.modal-overlay {
+  display: none; position: fixed; inset: 0; z-index: 200;
+  background: rgba(28,28,28,.5); backdrop-filter: blur(4px);
+  align-items: center; justify-content: center;
+}
+.modal-overlay.open { display: flex; }
+.modal {
+  background: var(--white); border-radius: 8px;
+  padding: 2.5rem; width: 100%; max-width: 420px;
+  box-shadow: 0 24px 64px rgba(0,0,0,.2);
+  position: relative;
+}
+.modal-close {
+  position: absolute; top: 1rem; right: 1rem;
+  background: none; border: none; font-size: 1.4rem;
+  cursor: pointer; color: var(--muted); line-height: 1;
+}
+.modal h2 {
+  font-family: var(--ff-display); font-size: 1.8rem; font-weight: 600;
+  color: var(--charcoal); margin-bottom: .4rem;
+}
+.modal-sub { font-size: .85rem; color: var(--muted); margin-bottom: 1.75rem; }
+.modal-tabs {
+  display: flex; border-bottom: 1px solid var(--border); margin-bottom: 1.5rem;
+}
+.modal-tab {
+  flex: 1; padding: .6rem; text-align: center;
+  font-size: .88rem; font-weight: 600; cursor: pointer;
+  border-bottom: 2.5px solid transparent; color: var(--muted);
+  transition: color .2s, border-color .2s;
+}
+.modal-tab.active { color: var(--gold-dk); border-bottom-color: var(--gold); }
+.form-group { margin-bottom: 1rem; }
+.form-group label { display: block; font-size: .8rem; font-weight: 600; color: var(--ink); margin-bottom: .4rem; }
+.form-group input {
+  width: 100%; padding: .65rem .9rem;
+  border: 1px solid var(--border); border-radius: var(--radius);
+  font-family: var(--ff-body); font-size: .88rem; color: var(--ink);
+  background: var(--cream); outline: none;
+  transition: border-color .2s;
+}
+.form-group input:focus { border-color: var(--gold); }
+.modal .btn-primary { width: 100%; justify-content: center; margin-top: .5rem; padding: .85rem; }
+.modal-note { font-size: .75rem; color: var(--muted); text-align: center; margin-top: 1rem; }
+
+/* ── RESPONSIVE ─────────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .hero { grid-template-columns: 1fr; gap: 2.5rem; }
+  .hero-visual { display: none; }
+  .product-grid { grid-template-columns: 1fr 1fr; }
+  .why-grid { grid-template-columns: 1fr 1fr; }
+  .footer-inner { grid-template-columns: 1fr 1fr; }
+  .metal-showcase { grid-template-columns: 1fr; }
+  .about-hero { grid-template-columns: 1fr; }
+  .about-img { min-height: 260px; }
+  .produk-grid { grid-template-columns: 1fr 1fr; }
+  .produk-detail-row { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .sidebar { display: none; }
+  .product-grid { grid-template-columns: 1fr; }
+  .why-grid { grid-template-columns: 1fr; }
+  .footer-inner { grid-template-columns: 1fr; }
+  .produk-grid { grid-template-columns: 1fr; }
+  .price-info-strip { gap: 1rem; }
+}
+
+/* ── SCROLL ANIMATION ───────────────────────────────────────── */
+.reveal {
+  opacity: 0; transform: translateY(20px);
+  transition: opacity .55s ease, transform .55s ease;
+}
+.reveal.visible { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════════
+     PAGE 1 — LANDING
+═══════════════════════════════════════════════════════════ -->
+<div id="page-landing" class="page active">
+
+  <!-- Navbar -->
+  <nav>
+    <div class="nav-logo" onclick="showPage('landing')">
+      <div class="logo-icon">NV</div>
+      Noble Vault
+    </div>
+    <div class="nav-links">
+      <a onclick="showPage('landing')" class="active-link">Beranda</a>
+      <a onclick="showPage('produk')">Produk</a>
+      <a onclick="showPage('tentang')">Tentang Kami</a>
+      <button class="btn-nav" onclick="openModal()">Masuk / Daftar</button>
+    </div>
+  </nav>
+
+  <!-- Metal Tabs -->
+  <div class="metal-tabs">
+    <div class="metal-tab active" onclick="setMetalTab(this, 'GOLD')">Gold</div>
+    <div class="metal-tab" onclick="setMetalTab(this, 'SILVER')">Silver</div>
+    <div class="metal-tab" onclick="setMetalTab(this, 'PLATINUM')">Platinum</div>
+  </div>
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="hero-left">
+      <div class="hero-eyebrow">Distributor Resmi Logam Mulia</div>
+      <h1>Investasi <em>Nyata</em>,<br>Nilai Abadi</h1>
+      <p class="hero-sub">
+        Noble Vault menyediakan emas, perak, dan platina bersertifikat
+        dengan harga transparan real-time dan penyimpanan aman terjamin.
+      </p>
+      <!-- Price Ticker -->
+      <div class="price-ticker" id="landing-ticker">
+        <div class="ticker-item">
+          <span class="t-label">Gold / gram</span>
+          <span class="t-price">Rp 1.582.000</span>
+          <span class="t-change">▲ +0,34%</span>
+        </div>
+        <div class="ticker-item">
+          <span class="t-label">Silver / gram</span>
+          <span class="t-price">Rp 19.450</span>
+          <span class="t-change">▲ +0,18%</span>
+        </div>
+        <div class="ticker-item">
+          <span class="t-label">Platinum / gram</span>
+          <span class="t-price">Rp 489.200</span>
+          <span class="t-change down">▼ -0,12%</span>
+        </div>
+      </div>
+      <div class="hero-cta">
+        <button class="btn-primary" onclick="showPage('produk')">Pesan Sekarang ›</button>
+        <button class="btn-outline" onclick="showPage('tentang')">Tentang Kami</button>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="ph ph-gold card-img" style="border-radius:4px;">
+        <div class="ph-icon">🥇</div>
+        <span>Gold Bar — Produk Unggulan</span>
+      </div>
+      <div class="ph ph-gold card-img" style="min-height:160px;">
+        <div class="ph-icon">🪙</div>
+        <span>Gold Coin</span>
+      </div>
+      <div class="ph ph-gold card-img" style="min-height:160px;">
+        <div class="ph-icon">🏅</div>
+        <span>Numismatics</span>
+      </div>
+      <div class="hero-badge">✦ Harga Update Real-Time</div>
+    </div>
+  </div>
+
+  <!-- Product Grid Section -->
+  <div class="section-products">
+    <div class="section-header">
+      <div>
+        <div class="hero-eyebrow" style="margin-bottom:.5rem;">Koleksi Pilihan</div>
+        <h2 class="section-title">Produk <span>Logam Mulia</span></h2>
+      </div>
+      <a class="see-all" onclick="showPage('produk')">Lihat Semua ›</a>
+    </div>
+    <div class="product-grid">
+
+      <div class="product-card reveal">
+        <div class="ph ph-gold card-img"><div class="ph-icon">📦</div><span>Gold Bar 100g</span></div>
+        <div class="card-body">
+          <div class="card-label">Gold · Bars</div>
+          <div class="card-name">Emas Batangan 100g</div>
+          <div class="card-desc">Kemurnian 99,99% bersertifikat LBMA. Tersedia dalam kemasan resmi dengan sertifikat keaslian.</div>
+          <div class="card-price">
+            <div>
+              <div class="price-tag">Mulai dari</div>
+              <div class="price-val">Rp 158.200.000</div>
+            </div>
+            <button class="card-btn" onclick="showPage('produk')">›</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card reveal">
+        <div class="ph ph-gold card-img"><div class="ph-icon">🪙</div><span>Gold Coin 1oz</span></div>
+        <div class="card-body">
+          <div class="card-label">Gold · Coins</div>
+          <div class="card-name">Koin Emas 1 Troy Oz</div>
+          <div class="card-desc">Koin emas murni edisi terbatas dengan desain eksklusif. Cocok untuk investasi dan koleksi.</div>
+          <div class="card-price">
+            <div>
+              <div class="price-tag">Mulai dari</div>
+              <div class="price-val">Rp 49.250.000</div>
+            </div>
+            <button class="card-btn" onclick="showPage('produk')">›</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card reveal">
+        <div class="ph" style="min-height:200px;background:linear-gradient(135deg,#F5F6F7,#E2E4E7);border-radius:0;"><div class="ph-icon">🥈</div><span>Silver Bar 1kg</span></div>
+        <div class="card-body">
+          <div class="card-label">Silver · Bars</div>
+          <div class="card-name">Perak Batangan 1kg</div>
+          <div class="card-desc">Perak murni 99,9% dalam kemasan industrial. Pilihan terbaik untuk diversifikasi portofolio.</div>
+          <div class="card-price">
+            <div>
+              <div class="price-tag">Mulai dari</div>
+              <div class="price-val">Rp 19.450.000</div>
+            </div>
+            <button class="card-btn" onclick="showPage('produk')">›</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Why Noble Vault -->
+  <div class="section-why">
+    <div class="ornament"><div class="ornament-inner">✦ Mengapa Noble Vault</div></div>
+    <div class="why-grid">
+      <div class="why-card reveal">
+        <div class="why-icon">🔒</div>
+        <h3>Vaulty Storage</h3>
+        <p>Simpan logam mulia Anda di gudang bersertifikat kami. Dilengkapi bukti foto, dokumen, dan verifikasi QR.</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-icon">📈</div>
+        <h3>Harga Real-Time</h3>
+        <p>Harga transparan mengikuti pasar global. Update otomatis sesuai spot price XAU, XAG, dan XPT.</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-icon">🚚</div>
+        <h3>Pengiriman Aman</h3>
+        <p>Opsi pick-up di 10+ cabang atau pengiriman via 18+ mitra kurir terpercaya dengan asuransi penuh.</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-icon">💎</div>
+        <h3>Member VIP</h3>
+        <p>Program keanggotaan berjenjang dengan diskon eksklusif hingga 12% untuk distributor dan investor aktif.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="gold-stripe" style="margin-bottom:2.5rem;"></div>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="logo-text"><span>NV</span> Noble Vault</div>
+        <p>Distributor logam mulia terpercaya dengan standar keamanan enterprise dan transparansi harga penuh.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Produk</h4>
+        <a onclick="showPage('produk')">Gold — Emas</a>
+        <a onclick="showPage('produk')">Silver — Perak</a>
+        <a onclick="showPage('produk')">Platinum</a>
+        <a onclick="showPage('produk')">Bars & Coins</a>
+        <a onclick="showPage('produk')">Numismatics</a>
+      </div>
+      <div class="footer-col">
+        <h4>Layanan</h4>
+        <a>Vaulty Storage</a>
+        <a>Pick-Up Cabang</a>
+        <a>Pengiriman</a>
+        <a>Member VIP</a>
+        <a>Distributor</a>
+      </div>
+      <div class="footer-col">
+        <h4>Perusahaan</h4>
+        <a onclick="showPage('tentang')">Tentang Kami</a>
+        <a>Kontak</a>
+        <a>Syarat & Ketentuan</a>
+        <a>Kebijakan Privasi</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Noble Vault. Seluruh hak dilindungi.</span>
+      <span>Harga update setiap 5 menit dari pasar global</span>
+    </div>
+  </footer>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════════
+     PAGE 2 — PRODUK
+═══════════════════════════════════════════════════════════ -->
+<div id="page-produk" class="page">
+  <nav>
+    <div class="nav-logo" onclick="showPage('landing')">
+      <div class="logo-icon">NV</div>
+      Noble Vault
+    </div>
+    <div class="nav-links">
+      <a onclick="showPage('landing')">Beranda</a>
+      <a onclick="showPage('produk')" class="active-link">Produk</a>
+      <a onclick="showPage('tentang')">Tentang Kami</a>
+      <button class="btn-nav" onclick="openModal()">Masuk / Daftar</button>
+    </div>
+  </nav>
+
+  <div class="produk-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-section">
+        <div class="sidebar-title">Logam Mulia</div>
+        <div class="sidebar-item active" onclick="filterMetal('GOLD', this)">
+          <span class="sidebar-dot dot-gold"></span> Gold — Emas
+        </div>
+        <div class="sidebar-item" onclick="filterMetal('SILVER', this)">
+          <span class="sidebar-dot dot-silver"></span> Silver — Perak
+        </div>
+        <div class="sidebar-item" onclick="filterMetal('PLATINUM', this)">
+          <span class="sidebar-dot dot-platinum"></span> Platinum
+        </div>
+      </div>
+      <div class="sidebar-divider"></div>
+      <div class="sidebar-section">
+        <div class="sidebar-title">Kategori</div>
+        <a class="sidebar-cat active" onclick="filterCat('ALL', this)">Semua Kategori</a>
+        <a class="sidebar-cat" onclick="filterCat('BARS', this)">⬜ Bars</a>
+        <a class="sidebar-cat" onclick="filterCat('COINS', this)">🔵 Coins</a>
+        <a class="sidebar-cat" onclick="filterCat('NUMISMATICS', this)">🟡 Numismatics</a>
+      </div>
+    </aside>
+
+    <!-- Content -->
+    <div class="produk-content">
+      <div class="produk-header">
+        <div>
+          <h1 style="font-family:var(--ff-display);font-size:2rem;font-weight:600;color:var(--charcoal)" id="produk-title">Gold — Emas</h1>
+          <div class="produk-meta">
+            <span class="metal-badge badge-gold" id="produk-badge">✦ XAU</span>
+            <span style="font-size:.82rem;color:var(--muted)">Update: barusan · Harga pasar global</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Price Strip -->
+      <div class="price-info-strip">
+        <div class="price-info-item">
+          <span class="pii-label">Harga / Gram</span>
+          <span class="pii-val gold" id="strip-gram">Rp 1.582.000</span>
+        </div>
+        <div class="price-divider"></div>
+        <div class="price-info-item">
+          <span class="pii-label">Harga / Troy Oz</span>
+          <span class="pii-val" id="strip-oz">Rp 49.220.000</span>
+        </div>
+        <div class="price-divider"></div>
+        <div class="price-info-item">
+          <span class="pii-label">Premium</span>
+          <span class="pii-val" id="strip-premium">2,5%</span>
+        </div>
+        <div class="price-divider"></div>
+        <div class="price-info-item">
+          <span class="pii-label">Spread</span>
+          <span class="pii-val" id="strip-spread">Rp 25.000/gram</span>
+        </div>
+        <div class="price-divider"></div>
+        <div class="price-info-item">
+          <span class="pii-label">Total / gram</span>
+          <span class="pii-val gold" id="strip-total">Rp 1.646.550</span>
+        </div>
+      </div>
+
+      <!-- Product Grid -->
+      <div class="produk-grid" id="produk-grid">
+
+        <div class="product-card" data-metal="GOLD" data-cat="BARS">
+          <div class="ph ph-gold card-img" style="min-height:160px;border-radius:0;"><div class="ph-icon">📦</div><span>Gold Bar 100g</span></div>
+          <div class="card-body">
+            <div class="card-label">Bars · 100 gram</div>
+            <div class="card-name">Emas Batangan 100g</div>
+            <div class="card-desc">Kemurnian 99,99% bersertifikat LBMA.</div>
+            <div class="card-price">
+              <div><div class="price-tag">Harga</div><div class="price-val">Rp 158.200.000</div></div>
+              <button class="card-btn">›</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card" data-metal="GOLD" data-cat="BARS">
+          <div class="ph ph-gold card-img" style="min-height:160px;border-radius:0;"><div class="ph-icon">📦</div><span>Gold Bar 10g</span></div>
+          <div class="card-body">
+            <div class="card-label">Bars · 10 gram</div>
+            <div class="card-name">Emas Batangan 10g</div>
+            <div class="card-desc">Entry point terbaik untuk investasi emas batangan.</div>
+            <div class="card-price">
+              <div><div class="price-tag">Harga</div><div class="price-val">Rp 15.820.000</div></div>
+              <button class="card-btn">›</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card" data-metal="GOLD" data-cat="COINS">
+          <div class="ph ph-gold card-img" style="min-height:160px;border-radius:0;"><div class="ph-icon">🪙</div><span>Gold Coin 1oz</span></div>
+          <div class="card-body">
+            <div class="card-label">Coins · 1 Troy Oz</div>
+            <div class="card-name">Koin Emas 1oz</div>
+            <div class="card-desc">Desain eksklusif, cocok untuk investasi & koleksi.</div>
+            <div class="card-price">
+              <div><div class="price-tag">Harga</div><div class="price-val">Rp 49.250.000</div></div>
+              <button class="card-btn">›</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card" data-metal="GOLD" data-cat="NUMISMATICS">
+          <div class="ph ph-gold card-img" style="min-height:160px;border-radius:0;"><div class="ph-icon">🏅</div><span>Numismatics</span></div>
+          <div class="card-body">
+            <div class="card-label">Numismatics · Edisi Terbatas</div>
+            <div class="card-name">Koin Numismatik 1975</div>
+            <div class="card-desc">Koin kolektor langka dengan nilai sejarah tinggi.</div>
+            <div class="card-price">
+              <div><div class="price-tag">Harga</div><div class="price-val">Rp 72.000.000</div></div>
+              <button class="card-btn">›</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card" data-metal="SILVER" data-cat="BARS">
+          <div class="ph card-img" style="min-height:160px;border-radius:0;background:linear-gradient(135deg,#F5F6F7,#E2E4E7);"><div class="ph-icon">🥈</div><span>Silver Bar 1kg</span></div>
+          <div class="card-body">
+            <div class="card-label">Silver · Bars · 1kg</div>
+            <div class="card-name">Perak Batangan 1kg</div>
+            <div class="card-desc">Perak murni 99,9% dalam kemasan industrial resmi.</div>
+            <div class="card-price">
+              <div><div class="price-tag">Harga</div><div class="price-val">Rp 19.450.000</div></div>
+              <button class="card-btn">›</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card" data-metal="SILVER" data-cat="COINS">
+          <div class="ph card-img" style="min-height:160px;border-radius:0;background:linear-gradient(135deg,#F5F6F7,#E2E4E7);"><div class="ph-icon">🪙</div><span>Silver Coin</span></div>
+          <div class="card-body">
+            <div class="card-label">Silver · Coins · 1oz</div>
+            <div class="card-name">Koin Perak 1oz</div>
+            <div class="card-desc">Koin perak murni dengan kemasan sertifikat resmi.</div>
+            <div class="card-price">
+              <div><div class="price-tag">Harga</div><div class="price-val">Rp 605.000</div></div>
+              <button class="card-btn">›</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card" data-metal="PLATINUM" data-cat="BARS">
+          <div class="ph card-img" style="min-height:160px;border-radius:0;background:linear-gradient(135deg,#EEF3F7,#D9E5EC);"><div class="ph-icon">🔷</div><span>Platinum Bar</span></div>
+          <div class="card-body">
+            <div class="card-label">Platinum · Bars · 1oz</div>
+            <div class="card-name">Platinum Batangan 1oz</div>
+            <div class="card-desc">Logam langka industri dan investasi berkualitas tinggi.</div>
+            <div class="card-price">
+              <div><div class="price-tag">Harga</div><div class="price-val">Rp 15.230.000</div></div>
+              <button class="card-btn">›</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card" data-metal="PLATINUM" data-cat="COINS">
+          <div class="ph card-img" style="min-height:160px;border-radius:0;background:linear-gradient(135deg,#EEF3F7,#D9E5EC);"><div class="ph-icon">🪙</div><span>Platinum Coin</span></div>
+          <div class="card-body">
+            <div class="card-label">Platinum · Coins · 1/2oz</div>
+            <div class="card-name">Koin Platinum 1/2oz</div>
+            <div class="card-desc">Edisi koleksi platinum dari Royal Mint bersertifikat.</div>
+            <div class="card-price">
+              <div><div class="price-tag">Harga</div><div class="price-val">Rp 7.850.000</div></div>
+              <button class="card-btn">›</button>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /produk-grid -->
+
+      <!-- Category Detail Rows -->
+      <div class="ornament" style="margin-top:3rem;"><div class="ornament-inner">✦ Panduan Kategori</div></div>
+      <div class="produk-detail-row">
+        <div class="detail-cat-block">
+          <div class="detail-cat-head"><span class="cat-ico">📦</span> Bars — Batangan</div>
+          <div class="detail-cat-body">
+            <div class="ph ph-gold detail-cat-img"><div class="ph-icon">📦</div><span>Foto Batangan</span></div>
+            <p class="detail-cat-desc">Logam mulia dalam bentuk batangan adalah pilihan investasi paling efisien. Kemurnian tertinggi (99,99%), mudah disimpan dan diperjualbelikan. Tersedia dalam berbagai ukuran: 1g, 5g, 10g, 50g, 100g, hingga 1kg.</p>
+          </div>
+        </div>
+        <div class="detail-cat-block">
+          <div class="detail-cat-head"><span class="cat-ico">🪙</span> Coins — Koin</div>
+          <div class="detail-cat-body">
+            <div class="ph ph-gold detail-cat-img"><div class="ph-icon">🪙</div><span>Foto Koin</span></div>
+            <p class="detail-cat-desc">Koin logam mulia dicetak oleh mint resmi dengan desain ikonik. Selain nilai intrinsik logamnya, koin memiliki daya tarik estetis dan potensi apresiasi nilai sebagai barang koleksi. Tersedia 1/10oz, 1/4oz, 1/2oz, 1oz.</p>
+          </div>
+        </div>
+        <div class="detail-cat-block" style="grid-column: 1 / -1;">
+          <div class="detail-cat-head"><span class="cat-ico">🏅</span> Numismatics — Koin Kolektor</div>
+          <div class="detail-cat-body" style="display:flex;gap:1.5rem;align-items:flex-start;">
+            <div class="ph ph-gold" style="min-height:120px;min-width:160px;flex-shrink:0;"><div class="ph-icon">🏅</div><span>Foto Numismatik</span></div>
+            <p class="detail-cat-desc">Koin numismatik adalah koin langka dengan nilai historis dan artistik yang melampaui nilai logamnya. Setiap koin disertai sertifikat keaslian, grading profesional, dan dokumentasi provenance. Ideal untuk kolektor dan investor jangka panjang.</p>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /produk-content -->
+  </div><!-- /produk-layout -->
+
+  <footer>
+    <div class="gold-stripe" style="margin-bottom:2rem;"></div>
+    <div class="footer-bottom" style="border:none;padding:0;">
+      <span>© 2026 Noble Vault. Seluruh hak dilindungi.</span>
+      <span>Harga bersifat indikatif · Konfirmasi harga saat checkout</span>
+    </div>
+  </footer>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════════
+     PAGE 3 — TENTANG
+═══════════════════════════════════════════════════════════ -->
+<div id="page-tentang" class="page">
+  <nav>
+    <div class="nav-logo" onclick="showPage('landing')">
+      <div class="logo-icon">NV</div>
+      Noble Vault
+    </div>
+    <div class="nav-links">
+      <a onclick="showPage('landing')">Beranda</a>
+      <a onclick="showPage('produk')">Produk</a>
+      <a onclick="showPage('tentang')" class="active-link">Tentang Kami</a>
+      <button class="btn-nav" onclick="openModal()">Masuk / Daftar</button>
+    </div>
+  </nav>
+
+  <!-- About Hero -->
+  <div class="about-hero">
+    <div>
+      <div class="ah-eyebrow">Tentang Noble Vault</div>
+      <h1>Mitra <em>Terpercaya</em><br>Investasi Logam Mulia</h1>
+      <p>Noble Vault hadir sebagai distributor logam mulia dengan komitmen penuh pada transparansi harga, keamanan penyimpanan, dan kemudahan bertransaksi. Kami menghubungkan investor dengan pasar logam mulia global secara langsung.</p>
+      <p>Dengan teknologi harga real-time dan sistem Vaulty Storage bersertifikat, setiap investasi Anda terdokumentasi, terverifikasi, dan aman.</p>
+      <div class="about-stats">
+        <div class="stat-item"><span class="stat-val">10+</span><span class="stat-label">Cabang Pick-Up</span></div>
+        <div class="stat-item"><span class="stat-val">18+</span><span class="stat-label">Mitra Kurir</span></div>
+        <div class="stat-item"><span class="stat-val">3</span><span class="stat-label">Logam Mulia</span></div>
+        <div class="stat-item"><span class="stat-val">99,99%</span><span class="stat-label">Kemurnian Terjamin</span></div>
+      </div>
+    </div>
+    <div class="ph ph-company about-img">
+      <div style="font-size:3rem;margin-bottom:.75rem;">🏛️</div>
+      <span style="font-size:1.1rem;font-weight:600;color:var(--muted)">Foto Kantor Perusahaan</span>
+    </div>
+  </div>
+
+  <!-- Catalog Section -->
+  <div class="about-catalog">
+    <div class="about-catalog-inner">
+      <div class="hero-eyebrow">Produk Kami</div>
+      <h2 class="section-title">Tiga Logam Mulia,<br><span>Satu Platform</span></h2>
+
+      <div class="metal-showcase">
+
+        <!-- GOLD -->
+        <div class="metal-panel">
+          <div class="metal-panel-head mp-gold">
+            <h3>Gold — Emas</h3>
+            <div class="symbol">XAU · 99,99% Pure</div>
+          </div>
+          <div class="metal-panel-cats">
+            <div class="cat-row">
+              <div class="ph ph-gold cat-row-img"><span class="ph-icon" style="font-size:1.2rem;">📦</span></div>
+              <div class="cat-row-text">
+                <div class="cat-row-name">Bars</div>
+                <div class="cat-row-desc">Batangan emas dari 1g hingga 1kg, bersertifikat internasional.</div>
+              </div>
+            </div>
+            <div class="cat-row">
+              <div class="ph ph-gold cat-row-img"><span class="ph-icon" style="font-size:1.2rem;">🪙</span></div>
+              <div class="cat-row-text">
+                <div class="cat-row-name">Coins</div>
+                <div class="cat-row-desc">Koin emas resmi dari mint terkemuka dunia.</div>
+              </div>
+            </div>
+            <div class="cat-row">
+              <div class="ph ph-gold cat-row-img"><span class="ph-icon" style="font-size:1.2rem;">🏅</span></div>
+              <div class="cat-row-text">
+                <div class="cat-row-name">Numismatics</div>
+                <div class="cat-row-desc">Koin kolektor langka dengan nilai historis tinggi.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SILVER -->
+        <div class="metal-panel">
+          <div class="metal-panel-head mp-silver">
+            <h3>Silver — Perak</h3>
+            <div class="symbol">XAG · 99,9% Pure</div>
+          </div>
+          <div class="metal-panel-cats">
+            <div class="cat-row">
+              <div class="ph cat-row-img" style="background:linear-gradient(135deg,#F5F6F7,#E2E4E7);"><span class="ph-icon" style="font-size:1.2rem;">📦</span></div>
+              <div class="cat-row-text">
+                <div class="cat-row-name">Bars</div>
+                <div class="cat-row-desc">Perak batangan industri dan investasi, 500g–1kg.</div>
+              </div>
+            </div>
+            <div class="cat-row">
+              <div class="ph cat-row-img" style="background:linear-gradient(135deg,#F5F6F7,#E2E4E7);"><span class="ph-icon" style="font-size:1.2rem;">🪙</span></div>
+              <div class="cat-row-text">
+                <div class="cat-row-name">Coins</div>
+                <div class="cat-row-desc">Koin perak 1oz dan 2oz edisi standar dan terbatas.</div>
+              </div>
+            </div>
+            <div class="cat-row">
+              <div class="ph cat-row-img" style="background:linear-gradient(135deg,#F5F6F7,#E2E4E7);"><span class="ph-icon" style="font-size:1.2rem;">🏅</span></div>
+              <div class="cat-row-text">
+                <div class="cat-row-name">Numismatics</div>
+                <div class="cat-row-desc">Koin perak kolektor antik dan edisi peringatan.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PLATINUM -->
+        <div class="metal-panel">
+          <div class="metal-panel-head mp-platinum">
+            <h3>Platinum</h3>
+            <div class="symbol">XPT · 99,95% Pure</div>
+          </div>
+          <div class="metal-panel-cats">
+            <div class="cat-row">
+              <div class="ph cat-row-img" style="background:linear-gradient(135deg,#EEF3F7,#D9E5EC);"><span class="ph-icon" style="font-size:1.2rem;">📦</span></div>
+              <div class="cat-row-text">
+                <div class="cat-row-name">Bars</div>
+                <div class="cat-row-desc">Platinum batangan 1oz dan 10oz untuk investasi industri.</div>
+              </div>
+            </div>
+            <div class="cat-row">
+              <div class="ph cat-row-img" style="background:linear-gradient(135deg,#EEF3F7,#D9E5EC);"><span class="ph-icon" style="font-size:1.2rem;">🪙</span></div>
+              <div class="cat-row-text">
+                <div class="cat-row-name">Coins</div>
+                <div class="cat-row-desc">Koin platinum 1/2oz dan 1oz edisi premium.</div>
+              </div>
+            </div>
+            <div class="cat-row">
+              <div class="ph cat-row-img" style="background:linear-gradient(135deg,#EEF3F7,#D9E5EC);"><span class="ph-icon" style="font-size:1.2rem;">🏅</span></div>
+              <div class="cat-row-text">
+                <div class="cat-row-name">Numismatics</div>
+                <div class="cat-row-desc">Koleksi platinum langka dari seluruh dunia.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /metal-showcase -->
+    </div>
+  </div>
+
+  <!-- CTA Banner -->
+  <div class="cta-banner">
+    <div class="cta-banner-inner">
+      <div class="ornament" style="--border:rgba(255,255,255,.15);color:var(--gold-lt);margin-bottom:2rem;">
+        <div class="ornament-inner" style="color:var(--gold-lt);">✦ Mulai Sekarang</div>
+      </div>
+      <h2>Amankan masa depan finansial<br>Anda dengan <em>logam mulia</em>.</h2>
+      <p>Mulai investasi logam mulia hari ini. Harga transparan, penyimpanan aman, pengiriman terjamin ke seluruh Indonesia.</p>
+      <button class="btn-primary" onclick="showPage('produk')">Pesan Sekarang ›</button>
+    </div>
+  </div>
+
+  <footer>
+    <div class="gold-stripe" style="margin-bottom:2.5rem;"></div>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="logo-text"><span>NV</span> Noble Vault</div>
+        <p>Distributor logam mulia terpercaya dengan standar keamanan enterprise dan transparansi harga penuh.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Produk</h4>
+        <a onclick="showPage('produk')">Gold · Silver · Platinum</a>
+        <a onclick="showPage('produk')">Bars & Coins</a>
+        <a onclick="showPage('produk')">Numismatics</a>
+      </div>
+      <div class="footer-col">
+        <h4>Layanan</h4>
+        <a>Vaulty Storage</a>
+        <a>Pick-Up Cabang</a>
+        <a>Pengiriman via KiriminAja</a>
+      </div>
+      <div class="footer-col">
+        <h4>Kontak</h4>
+        <a>info@noblevault.id</a>
+        <a>+62 21 xxxx xxxx</a>
+        <a>Jakarta Pusat, Indonesia</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Noble Vault.</span>
+      <span>Harga update real-time dari pasar global</span>
+    </div>
+  </footer>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════════
+     MODAL LOGIN / DAFTAR
+═══════════════════════════════════════════════════════════ -->
+<div class="modal-overlay" id="modal-overlay" onclick="closeModalOutside(event)">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">×</button>
+    <h2>Noble Vault</h2>
+    <p class="modal-sub">Akses platform investasi logam mulia terpercaya</p>
+    <div class="modal-tabs">
+      <div class="modal-tab active" onclick="switchTab('masuk', this)">Masuk</div>
+      <div class="modal-tab" onclick="switchTab('daftar', this)">Daftar</div>
+    </div>
+    <div id="form-masuk">
+      <div class="form-group"><label>Email</label><input type="email" placeholder="nama@email.com"></div>
+      <div class="form-group"><label>Password</label><input type="password" placeholder="••••••••"></div>
+      <button class="btn-primary">Masuk ke Akun</button>
+      <p class="modal-note">Lupa password? <span style="color:var(--gold-dk);cursor:pointer;font-weight:600;">Reset di sini</span></p>
+    </div>
+    <div id="form-daftar" style="display:none;">
+      <div class="form-group"><label>Nama Lengkap</label><input type="text" placeholder="Nama Anda"></div>
+      <div class="form-group"><label>Email</label><input type="email" placeholder="nama@email.com"></div>
+      <div class="form-group"><label>No. HP</label><input type="tel" placeholder="+62 8xx xxxx xxxx"></div>
+      <div class="form-group"><label>Password</label><input type="password" placeholder="Min. 8 karakter"></div>
+      <button class="btn-primary">Buat Akun Baru</button>
+      <p class="modal-note">Dengan mendaftar, Anda menyetujui <span style="color:var(--gold-dk);cursor:pointer;">Syarat & Ketentuan</span> kami.</p>
+    </div>
+  </div>
+</div>
+
+
+<script>
+// ── PAGE ROUTING ──────────────────────────────────────────────
+function showPage(name) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + name).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  initReveal();
+}
+
+// ── METAL TAB (landing) ───────────────────────────────────────
+function setMetalTab(el, metal) {
+  document.querySelectorAll('.metal-tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+}
+
+// ── SIDEBAR FILTER (produk) ───────────────────────────────────
+const priceData = {
+  GOLD:     { gram:'Rp 1.582.000', oz:'Rp 49.220.000', premium:'2,5%', spread:'Rp 25.000/gram', total:'Rp 1.646.550', badge:'✦ XAU', badgeCls:'badge-gold', title:'Gold — Emas' },
+  SILVER:   { gram:'Rp 19.450',    oz:'Rp 605.000',    premium:'3,0%', spread:'Rp 500/gram',    total:'Rp 20.034',    badge:'✦ XAG', badgeCls:'badge-silver', title:'Silver — Perak' },
+  PLATINUM: { gram:'Rp 489.200',   oz:'Rp 15.230.000', premium:'2,0%', spread:'Rp 10.000/gram', total:'Rp 509.084',   badge:'✦ XPT', badgeCls:'badge-platinum', title:'Platinum' },
+};
+
+let activeMetal = 'GOLD', activeCat = 'ALL';
+
+function filterMetal(metal, el) {
+  activeMetal = metal;
+  document.querySelectorAll('.sidebar-item').forEach(i => i.classList.remove('active'));
+  el.classList.add('active');
+  updatePriceStrip(metal);
+  applyFilter();
+}
+
+function filterCat(cat, el) {
+  activeCat = cat;
+  document.querySelectorAll('.sidebar-cat').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  applyFilter();
+}
+
+function applyFilter() {
+  document.querySelectorAll('#produk-grid .product-card').forEach(card => {
+    const metalMatch = card.dataset.metal === activeMetal;
+    const catMatch   = activeCat === 'ALL' || card.dataset.cat === activeCat;
+    card.style.display = (metalMatch && catMatch) ? '' : 'none';
+  });
+}
+
+function updatePriceStrip(metal) {
+  const d = priceData[metal];
+  document.getElementById('strip-gram').textContent    = d.gram;
+  document.getElementById('strip-oz').textContent      = d.oz;
+  document.getElementById('strip-premium').textContent = d.premium;
+  document.getElementById('strip-spread').textContent  = d.spread;
+  document.getElementById('strip-total').textContent   = d.total;
+  const badge = document.getElementById('produk-badge');
+  badge.textContent = d.badge;
+  badge.className = 'metal-badge ' + d.badgeCls;
+  document.getElementById('produk-title').textContent = d.title;
+}
+
+// ── MODAL ─────────────────────────────────────────────────────
+function openModal() {
+  document.getElementById('modal-overlay').classList.add('open');
+}
+function closeModal() {
+  document.getElementById('modal-overlay').classList.remove('open');
+}
+function closeModalOutside(e) {
+  if (e.target === document.getElementById('modal-overlay')) closeModal();
+}
+function switchTab(tab, el) {
+  document.querySelectorAll('.modal-tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('form-masuk').style.display  = tab === 'masuk'  ? '' : 'none';
+  document.getElementById('form-daftar').style.display = tab === 'daftar' ? '' : 'none';
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+// ── SCROLL REVEAL ─────────────────────────────────────────────
+function initReveal() {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('visible'); obs.unobserve(en.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => { el.classList.remove('visible'); obs.observe(el); });
+}
+document.addEventListener('DOMContentLoaded', initReveal);
+</script>
+</body>
+</html>
